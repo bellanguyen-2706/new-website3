@@ -1,34 +1,38 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import "./globals.css";
+import type { Metadata } from "next"
+import { Inter } from "next/font/google"
+import "./globals.css"
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+})
 
 export const metadata: Metadata = {
   title: "CQ",
   description: "CQ website",
-};
+  icons: {
+    icon: "/cq-logo.svg",
+    shortcut: "/cq-logo.svg",
+    apple: "/cq-logo.svg",
+  },
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased">
-        <header className="sticky top-0 z-50 border-b bg-background">
-          <div className="mx-auto flex h-14 max-w-6xl items-center px-6">
-            <Image
-              src="/cq-logo.svg"
-              alt="CQ"
-              width={96}
-              height={28}
-              priority
-            />
-          </div>
-        </header>
-
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className={`${inter.variable} min-h-screen bg-background text-foreground font-sans antialiased`}>
         {children}
       </body>
     </html>
-  );
+  )
 }
